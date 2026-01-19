@@ -1,0 +1,28 @@
+{
+  "description": "Sample payload for testing the /analyze_articles endpoint",
+  "note": "The file_base64 below is a minimal valid PDF for testing. Replace with real PDF content for actual use.",
+  "payload": {
+    "application_id": "DEMO-001",
+    "jurisdiction": "British Columbia",
+    "directors": [
+      "John Smith",
+      "Jane Doe"
+    ],
+    "owners": [
+      "John Smith"
+    ],
+    "file_name": "DEMO-001_Articles.pdf",
+    "file_base64": "JVBERi0xLjQKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKL01lZGlhQm94IFswIDAgNjEyIDc5Ml0KPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovUmVzb3VyY2VzIDw8Pj4KL0NvbnRlbnRzIDQgMCBSCj4+CmVuZG9iago0IDAgb2JqCjw8Ci9MZW5ndGggNDQKPj4Kc3RyZWFtCkJUCi9GMSAxMiBUZgoxMDAgNzAwIFRkCihUZXN0IFBERikgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTQ3IDAwMDAwIG4gCjAwMDAwMDAyMzYgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSA1Ci9Sb290IDEgMCBSCj4+CnN0YXJ0eHJlZgozMjkKJSVFT0YK"
+  },
+  "curl_example": "curl -X POST http://localhost:8000/analyze_articles -H 'Content-Type: application/json' -d '@sample_payload.json'",
+  "expected_response_fields": [
+    "doc_type",
+    "sufficient_for_director_check",
+    "parsed_individuals",
+    "matches",
+    "missing_in_documents",
+    "extra_in_documents",
+    "summary_internal",
+    "client_message"
+  ]
+}

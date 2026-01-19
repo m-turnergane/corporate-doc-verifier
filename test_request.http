@@ -1,0 +1,88 @@
+### BC Articles Verifier API - Test Requests
+### Use with VS Code REST Client extension or similar
+
+### Health Check
+GET http://localhost:8000/health
+
+###
+
+### Analyze Articles - Example Request
+### Note: Replace file_base64 with actual base64-encoded PDF content
+POST http://localhost:8000/analyze_articles
+Content-Type: application/json
+
+{
+  "application_id": "APP-001",
+  "jurisdiction": "British Columbia",
+  "directors": [
+    "John Smith",
+    "Jane Doe",
+    "Robert Johnson"
+  ],
+  "owners": [
+    "John Smith"
+  ],
+  "file_name": "APP-001_Articles.pdf",
+  "file_base64": "JVBERi0xLjQKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKL01lZGlhQm94IFswIDAgNjEyIDc5Ml0KPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSAKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+Cj4+Cj4+Ci9Db250ZW50cyA0IDAgUgo+PgplbmRvYmoKNCAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMTIgVGYKMTAwIDcwMCBUZAooVGVzdCBQREYpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDE0NyAwMDAwMCBuIAowMDAwMDAwMzc5IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNQovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKNDcyCiUlRU9G"
+}
+
+###
+
+### Analyze Articles - Minimal Request (no owners)
+POST http://localhost:8000/analyze_articles
+Content-Type: application/json
+
+{
+  "application_id": "APP-002",
+  "jurisdiction": "British Columbia",
+  "directors": [
+    "Alice Wong"
+  ],
+  "owners": [],
+  "file_name": "APP-002_Articles.pdf",
+  "file_base64": "JVBERi0xLjQKMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKL01lZGlhQm94IFswIDAgNjEyIDc5Ml0KPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovUmVzb3VyY2VzIDw8Ci9Gb250IDw8Ci9GMSAKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCj4+Cj4+Cj4+Ci9Db250ZW50cyA0IDAgUgo+PgplbmRvYmoKNCAwIG9iago8PAovTGVuZ3RoIDQ0Cj4+CnN0cmVhbQpCVAovRjEgMTIgVGYKMTAwIDcwMCBUZAooVGVzdCBQREYpIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDE0NyAwMDAwMCBuIAowMDAwMDAwMzc5IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgNQovUm9vdCAxIDAgUgo+PgpzdGFydHhyZWYKNDcyCiUlRU9G"
+}
+
+###
+
+### ─────────────────────────────────────────────────────────────────────────────
+### cURL equivalent for the main request:
+### ─────────────────────────────────────────────────────────────────────────────
+###
+### curl -X POST http://localhost:8000/analyze_articles \
+###   -H "Content-Type: application/json" \
+###   -d '{
+###     "application_id": "APP-001",
+###     "jurisdiction": "British Columbia",
+###     "directors": ["John Smith", "Jane Doe"],
+###     "owners": ["John Smith"],
+###     "file_name": "APP-001_Articles.pdf",
+###     "file_base64": "<base64-encoded-pdf>"
+###   }'
+###
+### ─────────────────────────────────────────────────────────────────────────────
+### Python test script:
+### ─────────────────────────────────────────────────────────────────────────────
+###
+### import base64
+### import requests
+### 
+### # Read and encode a real PDF
+### with open("path/to/articles.pdf", "rb") as f:
+###     file_base64 = base64.b64encode(f.read()).decode()
+### 
+### response = requests.post(
+###     "http://localhost:8000/analyze_articles",
+###     json={
+###         "application_id": "APP-001",
+###         "jurisdiction": "British Columbia",
+###         "directors": ["John Smith", "Jane Doe"],
+###         "owners": ["John Smith"],
+###         "file_name": "APP-001_Articles.pdf",
+###         "file_base64": file_base64,
+###     }
+### )
+### print(response.json())
+###
+
+

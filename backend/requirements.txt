@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+langchain
+langchain-core
+langchain-google-genai
+langsmith
+pydantic
+python-dotenv
+pdfplumber
