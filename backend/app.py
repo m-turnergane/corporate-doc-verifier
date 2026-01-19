@@ -131,6 +131,16 @@ async def analyze_articles(request: AnalysisRequest) -> AnalysisResponse:
         )
 
 
+# Generic alias for public-facing documentation
+@app.post("/analyze_document", response_model=AnalysisResponse, include_in_schema=False)
+async def analyze_document_alias(request: AnalysisRequest) -> AnalysisResponse:
+    """
+    Alias for /analyze_articles endpoint.
+    Provided for generic usage as documented in public README.
+    """
+    return await analyze_articles(request)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Development Server
 # ─────────────────────────────────────────────────────────────────────────────

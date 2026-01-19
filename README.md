@@ -24,7 +24,7 @@ This service automates the verification of corporate documents (Articles of Inco
 │  2. File Download      - Downloads the PDF file                         │
 │  3. Data Lookup        - Retrieves application data from spreadsheet    │
 │  4. Transform          - Merges data + converts PDF to base64           │
-│  5. HTTP Request       - POSTs to /analyze_articles                     │
+│  5. HTTP Request       - POSTs to /analyze_document                     │
 │  6. Write Results      - Stores analysis results                        │
 └─────────────────────────────────────────────────────────────────────────┘
                                     │
@@ -63,7 +63,7 @@ This service automates the verification of corporate documents (Articles of Inco
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/corporate-doc-verifier.git
+git clone https://github.com/m-turnergane/corporate-doc-verifier.git
 cd corporate-doc-verifier
 
 # Create virtual environment
@@ -92,7 +92,7 @@ python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 curl http://localhost:8000/health
 
 # Test with sample payload
-curl -X POST http://localhost:8000/analyze_articles \
+curl -X POST http://localhost:8000/analyze_document \
   -H "Content-Type: application/json" \
   -d @sample_payload.json
 ```
@@ -103,9 +103,11 @@ curl -X POST http://localhost:8000/analyze_articles \
 
 Returns service health status.
 
-### `POST /analyze_articles`
+### `POST /analyze_document`
 
 Analyzes a corporate document.
+
+> **Note:** The internal endpoint is `/analyze_articles` but can be aliased to `/analyze_document` for generic usage.
 
 **Request:**
 
@@ -167,7 +169,7 @@ corporate-doc-verifier/
 ├── test_request.http    # VS Code REST Client tests
 ├── .env.example         # Environment template
 ├── .gitignore
-└── README_PUBLIC.md     # This file
+└── README.md            # This file
 ```
 
 ## Configuration
